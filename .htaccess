@@ -1,0 +1,46 @@
+# Apache Configuration for Hi-Jas Goodlife Pvt. Ltd.
+# Preserves SEO Rankings, Clean URLs, and Eliminates 404s for 3.4k+ Visitors
+
+RewriteEngine On
+
+# 1. Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Legacy WordPress 301 Redirects to prevent traffic loss
+RewriteRule ^about-us/?$ /about.html [L,R=301]
+RewriteRule ^contact-us/?$ /contact.html [L,R=301]
+RewriteRule ^our-products/?$ /products.html [L,R=301]
+
+# 3. Allow Clean URLs without .html extension (e.g. /about -> /about.html)
+# Check for root html file
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^([^\.]+)$ $1.html [NC,L]
+
+# Check for product clean URLs (e.g. /product/hot-chocolate-sachet/ -> /product/hot-chocolate-sachet.html)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^product/([^/]+)/?$ /product/$1.html [NC,L]
+
+# 4. GZIP Compression for ultra-fast loading
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/ld+json image/svg+xml
+</IfModule>
+
+# 5. Browser Caching (Leverage Browser Cache for Faster Repeat Visits)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpg "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+</IfModule>
+
+# 6. Custom Error Document (Fallback to index or contact)
+ErrorDocument 404 /index.html
