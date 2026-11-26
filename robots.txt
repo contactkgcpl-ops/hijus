@@ -1,0 +1,5 @@
+# robots.txt for Hi-Jas Goodlife Pvt. Ltd.
+User-agent: *
+Allow: /
+
+Sitemap: https://hijasgoodlife.in/sitemap.xml
