@@ -1,4 +1,4 @@
-/**
+  /**
  * HI-JAS GOODLIFE PVT. LTD. - Main JavaScript
  * Lightweight, Vanilla JavaScript (No jQuery or bloated WP plugins)
  */
