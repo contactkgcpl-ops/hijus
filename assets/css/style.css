@@ -2057,6 +2057,28 @@ h6 { font-size: 1rem; }
   object-fit: contain;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.modal-heading {
+  font-family: var(--font-heading);
+  color: var(--primary);
+  font-weight: 700;
+  line-height: 1.2;
+  font-size: 1.8rem;
+  margin-top: 8px;
+}
+
+.why-info h3,
 .why-info h4 {
   font-size: 1.25rem;
   margin-bottom: 8px;
@@ -2273,7 +2295,12 @@ h6 { font-size: 1rem; }
   margin-bottom: 30px;
 }
 
-.packaging-box h4 {
+.packaging-box h4,
+.packaging-box .packaging-title {
+  font-family: var(--font-heading);
+  color: var(--primary);
+  font-weight: 700;
+  line-height: 1.2;
   font-size: 1.15rem;
   margin-bottom: 12px;
 }
@@ -3212,7 +3239,8 @@ textarea.form-control {
   transform: translateY(-2px);
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col .footer-heading {
   font-family: var(--font-body);
   color: #222222;
   font-size: 1.35rem;
@@ -3223,7 +3251,8 @@ textarea.form-control {
   padding-bottom: 8px;
 }
 
-.footer-col h4::after {
+.footer-col h4::after,
+.footer-col .footer-heading::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -3458,6 +3487,7 @@ textarea.form-control {
 .horeca-page h3,
 .horeca-page h4,
 .horeca-page .section-heading h2,
+.horeca-page .why-info h3,
 .horeca-page .why-info h4,
 .horeca-page .product-body h3,
 .horeca-page .product-body h3 a,
@@ -3492,6 +3522,7 @@ textarea.form-control {
   line-height: 1.7;
 }
 
+.horeca-page .why-info h3,
 .horeca-page .why-info h4 {
   font-family: 'Poppins', var(--font-body) !important;
   font-size: 1.15rem;

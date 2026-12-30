@@ -71,7 +71,19 @@ RewriteRule ^([^/.]+)/?$ /$1.html [L,R=301]
 # 7. Real 404 Error Handling (returns HTTP 404 status, no homepage soft-404)
 ErrorDocument 404 /404.html
 
-# 8. Security Headers (Hostinger / Apache mod_headers)
+# 8. Standard MIME Types & Security Headers (fixes application/x-javascript warning)
+AddType application/javascript .js
+AddType text/css .css
+AddType image/webp .webp
+AddType image/avif .avif
+<IfModule mod_mime.c>
+  RemoveType .js
+  AddType application/javascript .js
+</IfModule>
+<FilesMatch "\.js$">
+  ForceType application/javascript
+</FilesMatch>
+
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set X-Content-Type-Options "nosniff"
