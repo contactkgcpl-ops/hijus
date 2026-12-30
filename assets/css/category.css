@@ -81,11 +81,14 @@ CATEGORY HERO
     z-index:2;
 }
 
-.hj-counter-box h2{
+.hj-counter-box h2,
+.hj-counter-box .hj-counter-num{
     margin:0;
     font-size:62px;
     line-height:1;
     color:#2d2018;
+    font-weight:700;
+    font-family:var(--font-heading, 'Cormorant Garamond', Georgia, serif);
     position:relative;
     z-index:2;
 }
@@ -913,4 +916,117 @@ HERO STATS
     display:none;
 }
 
+}
+
+/*==========================================
+CATEGORY B2B MANUFACTURING GUIDE & FAQS
+==========================================*/
+.hj-category-seo-section{
+    padding: 60px 0;
+    background: #fcfbfa;
+    border-top: 1px solid #eee5da;
+}
+.hj-seo-grid{
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+.hj-seo-card{
+    background: #ffffff;
+    border: 1px solid #ede4d8;
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 10px 30px rgba(45, 32, 24, 0.04);
+}
+.hj-seo-card h2{
+    font-size: 32px;
+    color: #2d2018;
+    margin: 0 0 14px;
+    line-height: 1.2;
+}
+.hj-seo-card h3{
+    font-size: 20px;
+    color: #2d2018;
+    margin: 22px 0 10px;
+}
+.hj-seo-card p{
+    color: #5e5953;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 0 14px;
+}
+.hj-seo-list{
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+.hj-seo-list li{
+    position: relative;
+    padding-left: 24px;
+    color: #3f3832;
+    font-size: 15px;
+    line-height: 1.65;
+}
+.hj-seo-list li::before{
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #8d603e;
+    font-weight: 700;
+}
+.hj-faq-list{
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+}
+.hj-faq-item{
+    background: #f7f4ef;
+    border: 1px solid #eae0d2;
+    border-radius: 14px;
+    padding: 20px 22px;
+}
+.hj-faq-item h3{
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #2d2018;
+}
+.hj-faq-item p{
+    margin: 0;
+    font-size: 14.5px;
+    color: #5e5953;
+    line-height: 1.7;
+}
+.hj-related-cats{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+.hj-related-cats a{
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: #efe4d8;
+    color: #2d2018;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .25s;
+}
+.hj-related-cats a:hover{
+    background: #2d2018;
+    color: #ffffff;
+}
+@media(max-width:992px){
+    .hj-seo-grid{
+        grid-template-columns: 1fr;
+    }
+    .hj-seo-card{
+        padding: 26px 22px;
+    }
+    .hj-seo-card h2{
+        font-size: 26px;
+    }
 }

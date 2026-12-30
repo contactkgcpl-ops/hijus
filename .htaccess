@@ -1,34 +1,92 @@
-# Apache Configuration for Hi-Jas Goodlife Pvt. Ltd.
-# Preserves SEO Rankings, Clean URLs, and Eliminates 404s for 3.4k+ Visitors
+# Apache / LiteSpeed Configuration for Hi-Jas Goodlife Pvt. Ltd. (https://hijasgoodlife.in/)
+# SEO Redirects, Canonical Enforcement, Caching, Compression & Security Headers
 
 RewriteEngine On
 
-# 1. Force HTTPS
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# 1. Force HTTPS & Non-WWW in a single hop (avoids redirect chains)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.hijasgoodlife\.in$ [NC]
+RewriteRule ^(.*)$ https://hijasgoodlife.in/$1 [L,R=301]
 
-# 2. Legacy WordPress 301 Redirects to prevent traffic loss
+# 2. Legacy WordPress Root & Page 301 Redirects (to exact canonical .html URLs)
+RewriteRule ^index\.html$ / [L,R=301]
+RewriteRule ^about/?$ /about.html [L,R=301]
 RewriteRule ^about-us/?$ /about.html [L,R=301]
+RewriteRule ^contact/?$ /contact.html [L,R=301]
 RewriteRule ^contact-us/?$ /contact.html [L,R=301]
 RewriteRule ^our-products/?$ /products.html [L,R=301]
+RewriteRule ^products/?$ /products.html [L,R=301]
+RewriteRule ^shop/?$ /products.html [L,R=301]
+RewriteRule ^product/?$ /products.html [L,R=301]
+RewriteRule ^horeca/?$ /horeca.html [L,R=301]
+RewriteRule ^blog/?$ /blog.html [L,R=301]
+RewriteRule ^privacy-policy/?$ /privacy-policy.html [L,R=301]
 
-# 3. Allow Clean URLs without .html extension (e.g. /about -> /about.html)
-# Check for root html file
+# 3. Legacy WordPress Taxonomy (/product_category/) 301 Redirects
+RewriteRule ^product_category/food/?$ /category-food.html [L,R=301]
+RewriteRule ^product_category/premix/?$ /category-premix.html [L,R=301]
+RewriteRule ^product_category/nutritional-food/?$ /category-nutritional-food.html [L,R=301]
+RewriteRule ^product_category/spice/?$ /category-spice.html [L,R=301]
+RewriteRule ^product_category/seasoning/?$ /category-seasoning.html [L,R=301]
+RewriteRule ^product_category/natural-powder/?$ /category-natural-powder.html [L,R=301]
+RewriteRule ^product_category/cosmetics/?$ /category-cosmetics.html [L,R=301]
+RewriteRule ^product_category/hair-care/?$ /category-hair-care.html [L,R=301]
+RewriteRule ^product_category/skin-care/?$ /category-skin-care.html [L,R=301]
+RewriteRule ^product_category/horeca/?$ /category-horeca.html [L,R=301]
+RewriteRule ^product_category/cleaning/?$ /horeca.html [L,R=301]
+RewriteRule ^product_category/cleaning-liquids/?$ /horeca.html [L,R=301]
+RewriteRule ^product_category/cleaning-equipment/?$ /horeca.html [L,R=301]
+RewriteRule ^product_category/personal-hygiene-care/?$ /product/hygiene-solution.html [L,R=301]
+
+# 4. Shortened Blog URLs 301 Redirects (from both old .html & old WP trailing-slash URLs in 1 hop)
+RewriteRule ^blog/hair-care-private-label-manufacturing-in-india-a-complete-guide-for-growing-your-brand(\.html|/)?$ /blog/hair-care-private-label-manufacturing-india.html [L,R=301]
+RewriteRule ^blog/herbal-cosmetic-manufacturer-in-ahmedabad-your-partner-for-herbal-personal-care-skincare-hair-care-products(\.html|/)?$ /blog/herbal-cosmetic-manufacturer-ahmedabad.html [L,R=301]
+RewriteRule ^blog/horeca-product-manufacturer-in-india-complete-guide-to-hotel-restaurant-cafe-supply-solutions(\.html|/)?$ /blog/horeca-product-manufacturer-india.html [L,R=301]
+RewriteRule ^blog/how-to-choose-a-private-label-manufacturer-in-india-15-things-every-brand-should-check-2(\.html|/)?$ /blog/choose-private-label-manufacturer-india.html [L,R=301]
+RewriteRule ^blog/natural-powder-manufacturing-in-india-complete-guide-to-herbal-botanical-powder-products(\.html|/)?$ /blog/natural-herbal-powder-manufacturing-india.html [L,R=301]
+RewriteRule ^blog/petroleum-jelly-hand-wash-body-care-product-manufacturing-in-india-a-complete-guide-for-private-label-brands(\.html|/)?$ /blog/body-care-hand-wash-manufacturing-india.html [L,R=301]
+RewriteRule ^blog/private-label-cleaning-products-in-india-how-to-start-your-own-cleaning-product-brand(\.html|/)?$ /blog/private-label-cleaning-products-india.html [L,R=301]
+RewriteRule ^blog/skincare-products-manufacturer-in-india-building-your-brand-with-quality-innovation-private-label-solutions(\.html|/)?$ /blog/skincare-products-manufacturer-india.html [L,R=301]
+RewriteRule ^blog/spice-seasoning-manufacturing-in-india-a-complete-guide-for-private-label-brands-2(\.html|/)?$ /blog/spice-seasoning-manufacturing-india.html [L,R=301]
+
+# 5. Legacy Trailing-Slash / Extensionless Product & Blog URLs -> 301 to valid .html (only if target .html exists)
+RewriteCond %{DOCUMENT_ROOT}/product/$1.html -f
+RewriteRule ^product/([^/]+)/$ /product/$1.html [L,R=301]
+
+RewriteCond %{DOCUMENT_ROOT}/product/$1.html -f
+RewriteRule ^product/([^/.]+)$ /product/$1.html [L,R=301]
+
+RewriteCond %{DOCUMENT_ROOT}/blog/$1.html -f
+RewriteRule ^blog/([^/]+)/$ /blog/$1.html [L,R=301]
+
+RewriteCond %{DOCUMENT_ROOT}/blog/$1.html -f
+RewriteRule ^blog/([^/.]+)$ /blog/$1.html [L,R=301]
+
+# 6. Extensionless Root Pages -> 301 to canonical .html (eliminates duplicate URLs)
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}\.html -f
-RewriteRule ^([^\.]+)$ $1.html [NC,L]
-
-# Check for product clean URLs (e.g. /product/hot-chocolate-sachet/ -> /product/hot-chocolate-sachet.html)
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^product/([^/]+)/?$ /product/$1.html [NC,L]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([^/.]+)/?$ /$1.html [L,R=301]
 
-# 4. GZIP Compression for ultra-fast loading
+# 7. Real 404 Error Handling (returns HTTP 404 status, no homepage soft-404)
+ErrorDocument 404 /404.html
+
+# 8. Security Headers (Hostinger / Apache mod_headers)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; frame-src 'self' https://maps.google.com https://www.google.com; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests;"
+</IfModule>
+
+# 9. GZIP / Deflate Compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/ld+json image/svg+xml
 </IfModule>
 
-# 5. Browser Caching (Leverage Browser Cache for Faster Repeat Visits)
+# 10. Browser Caching
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpg "access plus 1 year"
@@ -36,11 +94,18 @@ RewriteRule ^product/([^/]+)/?$ /product/$1.html [NC,L]
   ExpiresByType image/gif "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
   ExpiresByType text/javascript "access plus 1 month"
 </IfModule>
 
-# 6. Custom Error Document (Fallback to index or contact)
-ErrorDocument 404 /index.html
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>

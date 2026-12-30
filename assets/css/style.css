@@ -546,7 +546,7 @@ h6 { font-size: 1rem; }
 .about-hero {
   position: relative;
   background: linear-gradient(rgba(18, 24, 32, 0.65), rgba(18, 24, 32, 0.65)),
-              url('../images/About-page.png') center center / cover no-repeat;
+              url('../images/About-page.webp') center center / cover no-repeat;
   color: #ffffff;
   height: calc(100vh - 68px);
   height: calc(100dvh - 68px);
@@ -613,7 +613,7 @@ h6 { font-size: 1rem; }
 .contact-hero {
   position: relative;
   background: linear-gradient(rgba(18, 24, 32, 0.65), rgba(18, 24, 32, 0.65)),
-              url('../images/IMG_1550.png') center center / cover no-repeat;
+              url('../images/IMG_1550.webp') center center / cover no-repeat;
   color: #ffffff;
   padding: 105px 0;
   text-align: center;
@@ -671,7 +671,7 @@ h6 { font-size: 1rem; }
 .blog-hero {
   position: relative;
   background: linear-gradient(rgba(18, 24, 32, 0.62), rgba(18, 24, 32, 0.62)),
-              url('../images/natures-01-768x512.jpg') center center / cover no-repeat;
+              url('../images/natures-01-768x512.webp') center center / cover no-repeat;
   color: #ffffff;
   padding: 110px 0 100px;
   overflow: hidden;
@@ -866,7 +866,7 @@ h6 { font-size: 1rem; }
 .section-contact-cta {
   position: relative;
   background: linear-gradient(rgba(18, 22, 28, 0.62), rgba(18, 22, 28, 0.62)),
-              url('../images/natures-01-768x512.jpg') center center / cover no-repeat;
+              url('../images/natures-01-768x512.webp') center center / cover no-repeat;
   color: #ffffff;
   padding: 95px 0 105px;
   text-align: center;
@@ -1331,7 +1331,7 @@ h6 { font-size: 1rem; }
 .section-about-cta {
   position: relative;
   background: linear-gradient(rgba(18, 24, 32, 0.68), rgba(18, 24, 32, 0.68)),
-              url('../images/About-page.png') center center / cover no-repeat;
+              url('../images/About-page.webp') center center / cover no-repeat;
   color: #ffffff;
   padding: 95px 0 105px;
   text-align: center;
@@ -1662,7 +1662,7 @@ h6 { font-size: 1rem; }
   padding: 130px 0;
   min-height: 580px;
   background: linear-gradient(90deg, rgba(15, 12, 10, 0.45) 0%, rgba(15, 12, 10, 0.2) 45%, transparent 70%),
-              url('../images/your-brand.png') right center / cover no-repeat;
+              url('../images/your-brand.webp') right center / cover no-repeat;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -1707,7 +1707,7 @@ h6 { font-size: 1rem; }
     padding: 60px 0;
     min-height: 380px;
     background: linear-gradient(180deg, rgba(15, 12, 10, 0.75) 0%, rgba(15, 12, 10, 0.6) 100%),
-                url('../images/your-brand.png') center / cover no-repeat;
+                url('../images/your-brand.webp') center / cover no-repeat;
   }
   .quote-banner-content {
     max-width: 100%;
@@ -1728,7 +1728,7 @@ h6 { font-size: 1rem; }
   border-radius: 0;
   overflow: hidden;
   background: linear-gradient(rgba(235, 140, 26, 0.88), rgba(225, 130, 20, 0.88)),
-              url('../images/About-page.png') center / cover no-repeat;
+              url('../images/About-page.webp') center / cover no-repeat;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   padding: 90px 40px;
   min-height: 560px;
